@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Entrepôts - Wissal Bois{% endblock %}
+{% block content %}
+<h1 style="color: #5d4037; font-size: 32px; margin-bottom: 24px;">Entrepôts</h1>
+<table>
+    <tr><th>Nom</th><th>Emplacement</th></tr>
+    {% for item in items %}
+    <tr><td>{{ item.name }}</td><td>{{ item.location }}</td></tr>
+    {% empty %}
+    <tr><td colspan="2">Aucun entrepôt</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

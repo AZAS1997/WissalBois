@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Fournisseurs - Wissal Bois{% endblock %}
+{% block content %}
+<h1 style="color: #5d4037; font-size: 32px; margin-bottom: 24px;">Fournisseurs</h1>
+<form method="post" style="display:grid; gap:10px; grid-template-columns: repeat(4, minmax(120px, 1fr)); margin-bottom: 20px; align-items: end;">
+    {% csrf_token %}
+    <div>
+        <label>Nom</label>
+        {{ form.name }}
+    </div>
+    <div>
+        <label>Email</label>
+        {{ form.email }}
+    </div>
+    <div>
+        <label>Téléphone</label>
+        {{ form.phone }}
+    </div>
+    <div>
+        <label>Adresse</label>
+        {{ form.address }}
+    </div>
+    <div style="grid-column: 1 / -1;">
+        <button type="submit">Ajouter fournisseur</button>
+    </div>
+</form>
+<table>
+    <tr><th>Nom</th><th>Email</th><th>Téléphone</th></tr>
+    {% for item in items %}
+    <tr><td>{{ item.name }}</td><td>{{ item.email }}</td><td>{{ item.phone }}</td></tr>
+    {% empty %}
+    <tr><td colspan="3">Aucun fournisseur</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

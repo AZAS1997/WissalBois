@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}BOM - Wissal Bois{% endblock %}
+{% block content %}
+<h1 style="color: #5d4037; font-size: 32px; margin-bottom: 24px;">Nomenclatures (BOM)</h1>
+<table>
+    <tr><th>Nom</th><th>Produit fini</th></tr>
+    {% for item in items %}
+    <tr><td>{{ item.name }}</td><td>{{ item.finished_product }}</td></tr>
+    {% empty %}
+    <tr><td colspan="2">Aucune nomenclature</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

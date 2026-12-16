@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Produits - Wissal Bois{% endblock %}
+{% block content %}
+<h1 style="color: #5d4037; font-size: 32px; margin-bottom: 24px;">Produits</h1>
+<table>
+    <tr><th>SKU</th><th>Nom</th><th>Unité</th><th>Prix</th></tr>
+    {% for item in items %}
+    <tr><td>{{ item.sku }}</td><td>{{ item.name }}</td><td>{{ item.unit }}</td><td>{{ item.unit_price }}</td></tr>
+    {% empty %}
+    <tr><td colspan="4">Aucun produit</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Comptes - Wissal Bois{% endblock %}
+{% block content %}
+<h1 style="color: #5d4037; font-size: 32px; margin-bottom: 24px;">Plan comptable</h1>
+<table>
+    <tr><th>Code</th><th>Nom</th></tr>
+    {% for item in items %}
+    <tr><td>{{ item.code }}</td><td>{{ item.name }}</td></tr>
+    {% empty %}
+    <tr><td colspan="2">Aucun compte</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

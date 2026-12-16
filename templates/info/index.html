@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+    <meta charset="utf-8">
+    <title>À propos - Wissal Bois</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {font-family: 'Inter', sans-serif; margin: 0; background: linear-gradient(135deg, #fdf8f4, #f7eee3); color: #1e293b;}
+        header {background: linear-gradient(135deg, #0b111e 0%, #151e2e 100%); color: #fff; padding: 32px 48px; text-align: center; box-shadow: 0 4px 16px rgba(11,17,30,.2);}
+        header h1 {font-family:'Outfit',sans-serif; margin: 0; font-size: 42px; letter-spacing: 1px;}
+        header .logo {font-size: 64px; margin-bottom: 12px;}
+        .container {max-width: 900px; margin: 48px auto; padding: 0 24px;}
+        .hero {background: linear-gradient(135deg, rgba(255,255,255,.98), rgba(247,238,227,.45)); padding: 48px; border-radius: 24px; box-shadow: 0 8px 24px rgba(120,53,15,.1); margin-bottom: 32px; border-left: 8px solid #b45309;}
+        .hero h2 {font-family:'Outfit',sans-serif; color: #0f172a; font-size: 32px; margin-top: 0;}
+        .hero p {font-size: 18px; line-height: 1.8; color: #475569;}
+        .features {display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px; margin-top: 32px;}
+        .feature {background: linear-gradient(135deg, #fff, #f7eee3); padding: 28px; border-radius: 16px; box-shadow: 0 4px 12px rgba(120,53,15,.08); border-top: 4px solid #d19c6e; transition: transform .3s;}
+        .feature:hover {transform: translateY(-4px); box-shadow: 0 8px 20px rgba(120,53,15,.14);}
+        .feature h3 {font-family:'Outfit',sans-serif; color: #92400e; margin-top: 0; font-size: 22px;}
+        .feature p {color: #64748b; line-height: 1.6;}
+        .cta {text-align: center; margin-top: 48px;}
+        .cta a {display: inline-block; padding: 16px 48px; background: linear-gradient(135deg, #b45309, #78350f); color: #fff; text-decoration: none; border-radius: 12px; font-size: 18px; font-weight: 700; transition: transform .3s;}
+        .cta a:hover {transform: translateY(-3px); box-shadow: 0 6px 16px rgba(120,53,15,.3);}
+        footer {text-align: center; padding: 32px; color: #64748b; margin-top: 48px;}
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">🌲</div>
+    <h1>Wissal Bois</h1>
+    <p style="margin: 12px 0 0 0; font-size: 18px; color: #d1d5db;">Votre partenaire de confiance pour les solutions bois</p>
+</header>
+<div class="container">
+    <div class="hero">
+        <h2>Bienvenue chez Wissal Bois</h2>
+        <p>
+            Wissal Bois est une entreprise spécialisée dans la transformation, la distribution et la commercialisation de produits en bois de haute qualité. Forte de plusieurs années d'expérience, nous nous engageons à fournir des solutions durables et sur mesure pour tous vos projets de construction, d'aménagement et de décoration.
+        </p>
+        <p>
+            Notre expertise couvre l'ensemble de la chaîne de valeur : de l'approvisionnement en matières premières de qualité supérieure à la livraison de produits finis, en passant par la transformation et le stockage. Nous travaillons avec des partenaires de confiance pour garantir la traçabilité et la durabilité de nos produits.
+        </p>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <h3>🏭 Production</h3>
+            <p>Ateliers modernes équipés pour la découpe, le séchage et la transformation du bois selon vos spécifications.</p>
+        </div>
+        <div class="feature">
+            <h3>📦 Stock</h3>
+            <p>Gestion optimisée de nos entrepôts pour une disponibilité permanente de nos produits.</p>
+        </div>
+        <div class="feature">
+            <h3>🚚 Livraison</h3>
+            <p>Service de livraison rapide et fiable dans toute la région pour vos chantiers et projets.</p>
+        </div>
+        <div class="feature">
+            <h3>🤝 Partenariat</h3>
+            <p>Accompagnement personnalisé pour architectes, entrepreneurs et particuliers.</p>
+        </div>
+        <div class="feature">
+            <h3>🌱 Durabilité</h3>
+            <p>Engagement environnemental avec des sources de bois certifiées et gestion responsable.</p>
+        </div>
+        <div class="feature">
+            <h3>💼 Expertise</h3>
+            <p>Équipe qualifiée à votre écoute pour conseils techniques et solutions sur mesure.</p>
+        </div>
+    </div>
+
+    <div class="cta">
+        <a href="{% url 'login' %}">Accéder à l'espace client</a>
+    </div>
+</div>
+<footer>
+    &copy; 2026 Wissal Bois - Tous droits réservés
+</footer>
+</body>
+</html>

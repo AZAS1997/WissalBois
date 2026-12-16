@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Bons de livraison - Wissal Bois{% endblock %}
+{% block content %}
+<h1 style="color: #5d4037; font-size: 32px; margin-bottom: 24px;">Bons de livraison (BL)</h1>
+<form method="post" style="display:grid; gap:10px; grid-template-columns: repeat(3, minmax(140px, 1fr)); margin-bottom: 20px; align-items: end;">
+    {% csrf_token %}
+    <div>
+        <label>BC</label>
+        {{ form.order }}
+    </div>
+    <div>
+        <label>Statut</label>
+        {{ form.status }}
+    </div>
+    <div>
+        <button type="submit">Créer BL</button>
+    </div>
+</form>
+<table>
+    <tr><th>Référence</th><th>BC</th><th>Statut</th><th>Date</th></tr>
+    {% for item in items %}
+    <tr><td>BL-{{ item.id }}</td><td>BC-{{ item.order.id }}</td><td>{{ item.status }}</td><td>{{ item.issue_date|date:'d/m/Y' }}</td></tr>
+    {% empty %}
+    <tr><td colspan="4">Aucun bon de livraison</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

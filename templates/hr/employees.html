@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Employés - Wissal Bois{% endblock %}
+{% block content %}
+<h1 style="color: #5d4037; font-size: 32px; margin-bottom: 24px;">Employés</h1>
+<table>
+    <tr><th>Nom</th><th>Poste</th><th>Email</th><th>Téléphone</th></tr>
+    {% for item in items %}
+    <tr><td>{{ item }}</td><td>{{ item.role_title }}</td><td>{{ item.email }}</td><td>{{ item.phone }}</td></tr>
+    {% empty %}
+    <tr><td colspan="4">Aucun employé</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Bons de commande - Wissal Bois{% endblock %}
+{% block content %}
+<div class="dashboard-header"><div><h1>Bons de commande clients</h1><p>Créer, consulter et imprimer les commandes clients.</p></div><span class="badge">Gestion commerciale</span></div>
+<form method="post" class="invoice-form">{% csrf_token %}<div class="invoice-section-title">Informations du bon de commande</div><div class="invoice-fields-grid"><div><label>N° BC</label>{{ form.order_number }}</div><div><label>Date</label>{{ form.order_date }}</div><div><label>Client</label>{{ form.customer }}</div><div><label>Statut</label>{{ form.status }}</div></div><div class="invoice-section-title">Lignes du bon de commande</div>{{ line_formset.management_form }}<div class="invoice-lines-table">{% for line_form in line_formset %}<div class="invoice-line-row order-line-row">{{ line_form.id }}{{ line_form.product }}{{ line_form.quantity }}{{ line_form.unit_price }}<strong class="line-total">0,00</strong>{{ line_form.DELETE }}</div>{% endfor %}</div><div class="invoice-totals"><label>{{ form.vat_enabled }} Appliquer la TVA</label><div>TVA (%) {{ form.vat_rate }}</div><div>Total HT <strong id="orderTotalHt">0,00</strong></div><div>TVA <strong id="orderVatAmount">0,00</strong></div><div>Total TTC <strong id="orderTotalTtc">0,00</strong></div></div><button type="submit">Enregistrer le bon de commande</button></form>
+<div class="dashboard-panel invoice-list-panel"><div class="dashboard-panel-title"><span>Bons de commande enregistrés</span></div><div class="dashboard-table"><table><thead><tr><th>BC</th><th>Date</th><th>Client</th><th>Statut</th><th>TTC</th><th>Actions</th></tr></thead><tbody>{% for item in items %}<tr><td><strong>{{ item }}</strong></td><td>{{ item.order_date|date:'d/m/Y' }}</td><td>{{ item.customer.name }}</td><td>{{ item.status }}</td><td>{{ item.total|floatformat:2 }} MAD</td><td><a href="{% url 'sales-order-preview' item.pk %}">Voir / imprimer</a></td></tr>{% empty %}<tr><td colspan="6">Aucun bon de commande</td></tr>{% endfor %}</tbody></table></div></div>
+<script>
+function updateOrderTotals() {
+    let totalHt = 0;
+    document.querySelectorAll('.order-line-row').forEach(row => {
+        const deleted = row.querySelector('input[name$="-DELETE"]');
+        if (deleted instanceof HTMLInputElement && deleted.checked) return;
+        const quantity = row.querySelector('input[name$="-quantity"]');
+        const unitPrice = row.querySelector('input[name$="-unit_price"]');
+        const qty = quantity instanceof HTMLInputElement ? parseFloat(quantity.value || 0) : 0;
+        const price = unitPrice instanceof HTMLInputElement ? parseFloat(unitPrice.value || 0) : 0;
+        const lineTotal = qty * price;
+        totalHt += lineTotal;
+        const output = row.querySelector('.line-total');
+        if (output) output.textContent = lineTotal.toFixed(2);
+    });
+    const vatEnabled = document.querySelector('#id_vat_enabled');
+    const vatRate = document.querySelector('#id_vat_rate');
+    const enabled = vatEnabled instanceof HTMLInputElement && vatEnabled.checked;
+    const rate = vatRate instanceof HTMLInputElement ? parseFloat(vatRate.value || 0) : 0;
+    const vat = enabled ? totalHt * rate / 100 : 0;
+    const totalHtOutput = document.querySelector('#orderTotalHt');
+    const vatOutput = document.querySelector('#orderVatAmount');
+    const totalTtcOutput = document.querySelector('#orderTotalTtc');
+    if (totalHtOutput) totalHtOutput.textContent = totalHt.toFixed(2);
+    if (vatOutput) vatOutput.textContent = vat.toFixed(2);
+    if (totalTtcOutput) totalTtcOutput.textContent = (totalHt + vat).toFixed(2);
+}
+document.addEventListener('input', updateOrderTotals);
+document.addEventListener('change', updateOrderTotals);
+updateOrderTotals();
+</script>
+{% endblock %}

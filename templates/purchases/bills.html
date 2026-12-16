@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Factures fournisseurs - Wissal Bois{% endblock %}
+{% block content %}
+<h1 style="color: #5d4037; font-size: 32px; margin-bottom: 24px;">Factures fournisseurs</h1>
+<form method="post" style="display:grid; gap:10px; grid-template-columns: repeat(3, minmax(140px, 1fr)); margin-bottom: 20px; align-items: end;">
+    {% csrf_token %}
+    <div>
+        <label>BC</label>
+        {{ form.order }}
+    </div>
+    <div>
+        <label>Total</label>
+        {{ form.total }}
+    </div>
+    <div>
+        <button type="submit">Créer facture fournisseur</button>
+    </div>
+</form>
+<table>
+    <tr><th>Référence</th><th>Commande</th><th>Total</th><th>Date</th></tr>
+    {% for item in items %}
+    <tr><td>BILL-{{ item.id }}</td><td>BC-{{ item.order.id }}</td><td>{{ item.total }}</td><td>{{ item.issue_date|date:'d/m/Y' }}</td></tr>
+    {% empty %}
+    <tr><td colspan="4">Aucune facture</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

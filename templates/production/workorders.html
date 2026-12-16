@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Ordres de fabrication - Wissal Bois{% endblock %}
+{% block content %}
+<h1 style="color: #5d4037; font-size: 32px; margin-bottom: 24px;">Ordres de fabrication</h1>
+<table>
+    <tr><th>Référence</th><th>BOM</th><th>Quantité</th><th>Statut</th></tr>
+    {% for item in items %}
+    <tr><td>WO-{{ item.id }}</td><td>{{ item.bom }}</td><td>{{ item.planned_quantity }}</td><td>{{ item.status }}</td></tr>
+    {% empty %}
+    <tr><td colspan="4">Aucun ordre</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% block title %}Factures - Wissal Bois{% endblock %}
+{% block content %}
+<div class="dashboard-header">
+    <div><h1>Factures clients</h1><p>Créer, consulter, imprimer et archiver les factures.</p></div>
+    <span class="badge"><i class="fa-solid fa-file-invoice"></i>&nbsp; Gestion commerciale</span>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="invoice-form">
+    {% csrf_token %}
+    <div class="invoice-section-title"><i class="fa-solid fa-file-circle-plus"></i> Informations de la facture</div>
+    <div class="invoice-fields-grid">
+        <div><label for="{{ form.invoice_number.id_for_label }}">N° facture</label>{{ form.invoice_number }}</div>
+        <div><label for="{{ form.issue_date.id_for_label }}">Date</label>{{ form.issue_date }}</div>
+        <div><label for="{{ form.order.id_for_label }}">N° BC / commande</label>{{ form.order }}</div>
+        <div><label for="{{ form.delivery_note.id_for_label }}">N° BL</label>{{ form.delivery_note }}</div>
+        <div><label>Client</label><input type="text" id="invoiceCustomer" readonly placeholder="Déduit du BC"></div>
+        <div><label>N° client</label><input type="text" id="invoiceCustomerNumber" readonly placeholder="Déduit du client"></div>
+    </div>
+
+    <div class="invoice-section-title"><i class="fa-solid fa-list"></i> Lignes de facture</div>
+    {{ line_formset.management_form }}
+    <div class="invoice-lines-table">
+        <div class="invoice-line-header"><span>Qté</span><span>Désignation</span><span>Unité</span><span>Prix unitaire HT</span><span>Total HT</span><span>Suppr.</span></div>
+        {% for line_form in line_formset %}
+            <div class="invoice-line-row">
+                {{ line_form.id }}
+                <span>{{ line_form.quantity }}</span>
+                <span>{{ line_form.designation }}</span>
+                <span>{{ line_form.unit }}</span>
+                <span>{{ line_form.unit_price }}</span>
+                <strong class="line-total">0,00</strong>
+                <span class="line-delete">{{ line_form.DELETE }}</span>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="invoice-bottom-grid">
+        <div>
+            <label for="{{ form.scanned_file.id_for_label }}">Joindre une ancienne facture scannée</label>
+            {{ form.scanned_file }}
+            <small>Formats acceptés : PDF, JPG, PNG.</small>
+        </div>
+        <div class="invoice-totals">
+            <label class="invoice-check">{{ form.vat_enabled }} Appliquer la TVA</label>
+            <div class="invoice-vat-rate">Taux TVA (%) {{ form.vat_rate }}</div>
+            <div><span>Total HT</span><strong id="invoiceTotalHt">0,00</strong></div>
+            <div><span>TVA</span><strong id="invoiceVatAmount">0,00</strong></div>
+            <div class="invoice-total-ttc"><span>Total TTC</span><strong id="invoiceTotalTtc">0,00</strong></div>
+        </div>
+    </div>
+    <button type="submit"><i class="fa-solid fa-floppy-disk"></i> Enregistrer la facture</button>
+</form>
+
+<div class="dashboard-panel invoice-list-panel">
+    <div class="dashboard-panel-title"><span>Factures enregistrées</span><i class="fa-solid fa-table-list" style="color:var(--eco-700);"></i></div>
+    <div class="dashboard-table">
+        <table>
+            <thead><tr><th>Facture</th><th>Date</th><th>Client</th><th>BC</th><th>BL</th><th>TTC</th><th>Actions</th></tr></thead>
+            <tbody>
+    {% for item in items %}
+    <tr>
+        <td><strong>{{ item }}</strong></td>
+        <td>{{ item.issue_date|date:'d/m/Y' }}</td>
+        <td>{{ item.order.customer.name }}<br><small>{{ item.order.customer.customer_number|default:'N° client non renseigné' }}</small></td>
+        <td>BC-{{ item.order.id }}</td>
+        <td>{% if item.delivery_note %}BL-{{ item.delivery_note.id }}{% else %}—{% endif %}</td>
+        <td><strong>{{ item.total|floatformat:2 }} MAD</strong></td>
+        <td class="invoice-actions"><a href="{% url 'sales-invoice-preview' item.pk %}" title="Visualiser"><i class="fa-regular fa-eye"></i></a><a href="{% url 'sales-invoice-preview' item.pk %}#print" title="Visualiser et imprimer"><i class="fa-solid fa-print"></i></a>{% if item.scanned_file %}<a href="{{ item.scanned_file.url }}" target="_blank" title="Ouvrir le scan"><i class="fa-solid fa-paperclip"></i></a>{% endif %}</td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="7">Aucune facture</td></tr>
+    {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<script>
+    function updateInvoiceTotals() {
+        let totalHt = 0;
+        document.querySelectorAll('.invoice-line-row').forEach(row => {
+            if (row.querySelector('input[name$="-DELETE"]')?.checked) return;
+            const qty = parseFloat(row.querySelector('input[name$="-quantity"]')?.value || 0);
+            const price = parseFloat(row.querySelector('input[name$="-unit_price"]')?.value || 0);
+            const total = qty * price;
+            totalHt += total;
+            const output = row.querySelector('.line-total');
+            if (output) output.textContent = total.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        });
+        const enabled = document.querySelector('#id_vat_enabled')?.checked;
+        const rate = parseFloat(document.querySelector('#id_vat_rate')?.value || 0);
+        const vat = enabled ? totalHt * rate / 100 : 0;
+        document.querySelector('#invoiceTotalHt').textContent = totalHt.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.querySelector('#invoiceVatAmount').textContent = vat.toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+        document.querySelector('#invoiceTotalTtc').textContent = (totalHt + vat).toLocaleString('fr-FR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    }
+    document.addEventListener('input', updateInvoiceTotals);
+    document.addEventListener('change', updateInvoiceTotals);
+    updateInvoiceTotals();
+</script>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}{{ invoice }} - Facture{% endblock %}
+{% block content %}
+<div class="invoice-print-actions dashboard-header">
+    <div><h1>Aperçu de la facture</h1><p>Vérifiez les informations avant impression.</p></div>
+    <button type="button" onclick="window.print()"><i class="fa-solid fa-print"></i> Imprimer</button>
+</div>
+
+<section class="dashboard-panel invoice-preview">
+    <div class="invoice-preview-header">
+        <div><h2>Wissal Bois</h2><p>Facture client</p></div>
+        <div><strong>{{ invoice }}</strong><br><span>{{ invoice.issue_date|date:'d/m/Y' }}</span></div>
+    </div>
+    <div class="invoice-preview-meta">
+        <div><span>Client</span><br><strong>{{ invoice.order.customer.name }}</strong></div>
+        <div><span>N° client</span><br><strong>{{ invoice.order.customer.customer_number|default:'Non renseigné' }}</strong></div>
+        <div><span>BC</span><br><strong>BC-{{ invoice.order.id }}</strong></div>
+        <div><span>BL</span><br><strong>{% if invoice.delivery_note %}BL-{{ invoice.delivery_note.id }}{% else %}Non renseigné{% endif %}</strong></div>
+    </div>
+    <div class="dashboard-table">
+        <table>
+            <thead><tr><th>Qté</th><th>Désignation</th><th>Unité</th><th>Prix unitaire HT</th><th>Total HT</th></tr></thead>
+            <tbody>
+                {% for line in invoice.lines.all %}
+                <tr><td>{{ line.quantity }}</td><td>{{ line.designation }}</td><td>{{ line.unit }}</td><td>{{ line.unit_price|floatformat:2 }}</td><td>{{ line.line_total|floatformat:2 }}</td></tr>
+                {% empty %}<tr><td colspan="5">Aucune ligne détaillée.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+    <div class="invoice-preview-total invoice-totals" style="margin-top:1.5rem;">
+        <div><span>Total HT</span><strong>{{ invoice.total_ht|floatformat:2 }}</strong></div>
+        <div><span>TVA {% if invoice.vat_enabled %}({{ invoice.vat_rate }} %){% else %}(non appliquée){% endif %}</span><strong>{{ invoice.vat_amount|floatformat:2 }}</strong></div>
+        <div class="invoice-total-ttc"><span>Total TTC</span><strong>{{ invoice.total_ttc|floatformat:2 }}</strong></div>
+    </div>
+    {% if invoice.scanned_file %}<p style="margin-top:1rem;"><i class="fa-solid fa-paperclip"></i> <a href="{{ invoice.scanned_file.url }}" target="_blank">Voir la facture scannée jointe</a></p>{% endif %}
+    <p class="print-only">Document imprimé le {% now "d/m/Y H:i" %}</p>
+</section>
+{% endblock %}

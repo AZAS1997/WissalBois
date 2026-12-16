@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Clients - Wissal Bois{% endblock %}
+{% block content %}
+<div class="dashboard-header">
+    <div><h1>Clients</h1><p>Gérer les informations commerciales et administratives des clients.</p></div>
+    <span class="badge"><i class="fa-solid fa-users"></i>&nbsp; Partenaires clients</span>
+</div>
+
+<form method="post" class="invoice-form">
+    {% csrf_token %}
+    <div class="invoice-section-title"><i class="fa-solid fa-user-plus"></i> Informations du client</div>
+    <div class="invoice-fields-grid">
+        <div><label for="{{ form.customer_number.id_for_label }}">N° client</label>{{ form.customer_number }}</div>
+        <div><label for="{{ form.name.id_for_label }}">Nom / raison sociale</label>{{ form.name }}</div>
+        <div><label for="{{ form.ice.id_for_label }}">ICE</label>{{ form.ice }}</div>
+        <div><label for="{{ form.attention.id_for_label }}">Attention / nom du demandeur</label>{{ form.attention }}</div>
+        <div><label for="{{ form.phone.id_for_label }}">Téléphone</label>{{ form.phone }}</div>
+        <div><label for="{{ form.email.id_for_label }}">Email</label>{{ form.email }}</div>
+        <div style="grid-column:1 / -1;"><label for="{{ form.address.id_for_label }}">Adresse</label>{{ form.address }}</div>
+    </div>
+    <button type="submit"><i class="fa-solid fa-floppy-disk"></i> Enregistrer le client</button>
+</form>
+
+<div class="dashboard-panel invoice-list-panel">
+    <div class="dashboard-panel-title"><span>Clients enregistrés</span><i class="fa-solid fa-address-book" style="color:var(--eco-700);"></i></div>
+    <div class="dashboard-table">
+        <table>
+            <thead><tr><th>N° client</th><th>Client</th><th>Adresse</th><th>ICE</th><th>Attention</th><th>Contact</th></tr></thead>
+            <tbody>
+                {% for item in items %}
+                <tr>
+                    <td><strong>{{ item.customer_number|default:'—' }}</strong></td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.address|default:'—' }}</td>
+                    <td>{{ item.ice|default:'—' }}</td>
+                    <td>{{ item.attention|default:'—' }}</td>
+                    <td>{{ item.email|default:item.phone|default:'—' }}</td>
+                </tr>
+                {% empty %}<tr><td colspan="6">Aucun client</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

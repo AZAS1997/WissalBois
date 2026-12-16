@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Tableau de bord - Wissal Bois{% endblock %}
+{% block content %}
+<div class="dashboard-header">
+    <div>
+        <h1>Tableau de bord</h1>
+        <p>Vue d’ensemble de l’activité commerciale, du stock et de la production.</p>
+    </div>
+    <span class="badge"><i class="fa-solid fa-circle-check"></i>&nbsp; Données à jour</span>
+</div>
+
+<div class="dashboard-kpis">
+    <div class="dashboard-kpi">
+        <div class="dashboard-kpi-top"><div><div class="dashboard-kpi-label">Produits en catalogue</div><div class="dashboard-kpi-value">{{ products }}</div></div><div class="dashboard-kpi-icon wood"><i class="fa-solid fa-boxes-stacked"></i></div></div>
+        <div class="dashboard-kpi-note">Références disponibles dans le stock</div>
+    </div>
+    <div class="dashboard-kpi">
+        <div class="dashboard-kpi-top"><div><div class="dashboard-kpi-label">Clients B2B</div><div class="dashboard-kpi-value">{{ customers }}</div></div><div class="dashboard-kpi-icon eco"><i class="fa-solid fa-users"></i></div></div>
+        <div class="dashboard-kpi-note">Partenaires clients enregistrés</div>
+    </div>
+    <div class="dashboard-kpi">
+        <div class="dashboard-kpi-top"><div><div class="dashboard-kpi-label">Commandes ventes</div><div class="dashboard-kpi-value">{{ sales_orders }}</div></div><div class="dashboard-kpi-icon blue"><i class="fa-solid fa-cart-flatbed"></i></div></div>
+        <div class="dashboard-kpi-note">Bons de commande clients</div>
+    </div>
+    <div class="dashboard-kpi">
+        <div class="dashboard-kpi-top"><div><div class="dashboard-kpi-label">Commandes achats</div><div class="dashboard-kpi-value">{{ purchase_orders }}</div></div><div class="dashboard-kpi-icon purple"><i class="fa-solid fa-file-invoice-dollar"></i></div></div>
+        <div class="dashboard-kpi-note">Bons de commande fournisseurs</div>
+    </div>
+</div>
+
+<div class="dashboard-panels">
+    <section class="dashboard-panel dashboard-panel-wide">
+        <div class="dashboard-panel-title"><span>Activité opérationnelle</span><a href="{% url 'inventory-movements' %}">Voir le stock</a></div>
+        <div class="dashboard-metric-row"><span class="dashboard-metric-name"><i class="fa-solid fa-arrows-rotate" style="color:var(--wood-600);"></i> Mouvements de stock</span><span class="dashboard-progress"><span style="width:75%;"></span></span><strong class="dashboard-metric-value">{{ stock_moves }}</strong></div>
+        <div class="dashboard-metric-row"><span class="dashboard-metric-name"><i class="fa-solid fa-industry" style="color:var(--eco-700);"></i> Ordres de fabrication</span><span class="dashboard-progress"><span style="width:55%; background:var(--wood-500);"></span></span><strong class="dashboard-metric-value">{{ work_orders }}</strong></div>
+        <div class="dashboard-metric-row"><span class="dashboard-metric-name"><i class="fa-solid fa-truck-field" style="color:#2563eb;"></i> Fournisseurs actifs</span><span class="dashboard-progress"><span style="width:45%; background:#2563eb;"></span></span><strong class="dashboard-metric-value">{{ suppliers }}</strong></div>
+    </section>
+
+    <section class="dashboard-panel">
+        <div class="dashboard-panel-title"><span>Actions rapides</span><i class="fa-solid fa-bolt" style="color:var(--wood-600);"></i></div>
+        <div class="dashboard-actions">
+            <a class="dashboard-action eco" href="{% url 'sales-orders' %}"><i class="fa-solid fa-plus"></i> Nouvelle vente</a>
+            <a class="dashboard-action wood" href="{% url 'purchase-orders' %}"><i class="fa-solid fa-boxes-packing"></i> Nouvel achat</a>
+            <a class="dashboard-action neutral" href="{% url 'partners-customers' %}"><i class="fa-solid fa-user-plus"></i> Ajouter un client</a>
+        </div>
+    </section>
+</div>
+
+<section class="dashboard-panel">
+    <div class="dashboard-panel-title"><span>Vue d’ensemble des modules</span><a href="{% url 'dashboard' %}">Actualiser</a></div>
+    <div class="dashboard-table">
+        <table>
+            <thead><tr><th>Module</th><th>Éléments enregistrés</th><th>Accès</th></tr></thead>
+            <tbody>
+                <tr><td><i class="fa-solid fa-warehouse" style="color:var(--wood-600);"></i> Inventaire</td><td>{{ products }} produits · {{ stock_moves }} mouvements</td><td><a href="{% url 'inventory-products' %}">Ouvrir</a></td></tr>
+                <tr><td><i class="fa-solid fa-handshake" style="color:var(--eco-700);"></i> Partenaires</td><td>{{ customers }} clients · {{ suppliers }} fournisseurs</td><td><a href="{% url 'partners-customers' %}">Ouvrir</a></td></tr>
+                <tr><td><i class="fa-solid fa-gears" style="color:#2563eb;"></i> Production</td><td>{{ work_orders }} ordres de fabrication</td><td><a href="{% url 'production-workorders' %}">Ouvrir</a></td></tr>
+                <tr><td><i class="fa-solid fa-calculator" style="color:#9333ea;"></i> Comptabilité</td><td>{{ accounts }} comptes comptables</td><td><a href="{% url 'accounting-accounts' %}">Ouvrir</a></td></tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
