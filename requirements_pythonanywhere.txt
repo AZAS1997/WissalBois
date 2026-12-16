@@ -1,0 +1,29 @@
+# requirements_pythonanywhere.txt
+# Dépendances optimisées pour PythonAnywhere (sans Redis/PostgreSQL)
+
+Django>=6.0,<7.0
+djangorestframework>=3.15
+djangorestframework-simplejwt>=5.3
+django-allauth>=0.63
+celery>=5.4
+gunicorn>=22.0
+whitenoise>=6.6
+django-cors-headers>=4.3
+django-guardian>=2.5
+pypdf>=5.0
+pillow>=10.0
+pytesseract>=0.3.10
+pdf2image>=1.17.0
+openpyxl>=3.1.2
+django-environ>=0.10.0
+dj-database-url>=2.0.0
+python-decouple>=3.8
+
+# Optional for testing (not required in production)
+pytest-django>=4.8
+pytest>=8.2
+
+# Note:
+# - psycopg2-binary NOT NEEDED (using SQLite)
+# - redis NOT NEEDED (using in-memory broker)
+# - Celery tasks execute synchronously (Eager mode)

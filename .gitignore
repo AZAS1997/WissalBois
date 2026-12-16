@@ -1,0 +1,53 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python / Django
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+
+# Databases & Runtime Storage
+*.sqlite3
+*.db
+db.sqlite3
+staticfiles/
+media/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+
+# Binaries & Local Tooling
+*.exe
+scripts/cloudflared.exe
+
+# IDEs & OS
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local scratch, debug & WhatsApp files
+scratch/
+after_modal.txt
+modal_end_*.txt
+real_modal_jsx.txt
+real_snippet.txt
+restored_*.txt
+status_modal_*.txt
+WhatsApp Unknown*/
+2026-1602.pdf
+test_invoice_photo.jpg
